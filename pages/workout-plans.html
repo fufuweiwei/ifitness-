@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>锻炼计划库 - iFitness Pro</title>
+    <meta name="description" content="详细的周训练计划，包含新手适应、进阶增肌与高效减脂方案。">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = { theme: { extend: { colors: { apple: { blue: '#0071e3', bg: '#f5f5f7' } } } } }
+    </script>
+    <style>
+        .glass-nav { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        /* 隐藏未选中的 Tab 内容 */
+        .tab-content { display: none; animation: fadeIn 0.4s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-[#fbfbfd] text-[#1d1d1f] antialiased">
+
+   <nav class="fixed w-full z-50 glass-nav border-b border-gray-200 py-4">
+        <div class="max-w-[1200px] mx-auto px-6 flex justify-between items-center">
+            <a href="../index.html" class="text-xl font-semibold flex items-center gap-2">
+                <i class="fa-solid fa-dumbbell text-2xl"></i> 
+                iFitness
+            </a>
+            
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="../index.html" class="hover:text-apple-blue">首页</a>
+                <a href="workout-plans.html" class="text-apple-blue">锻炼计划</a>
+                <a href="diet-plans.html" class="hover:text-apple-blue">饮食计划</a>
+                <a href="ai-consult.html" class="hover:text-apple-blue">智能咨询</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-32 pb-24 px-6 max-w-[1000px] mx-auto">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold mb-4">系统化训练库</h1>
+            <p class="text-gray-500 text-lg">选择适合你当前阶段的计划，开始蜕变。</p>
+        </div>
+
+        <div class="flex justify-center mb-12">
+            <div class="bg-[#e5e5ea] p-1 rounded-full inline-flex">
+                <button onclick="switchTab('beginner', this)" class="tab-btn px-6 py-2 rounded-full bg-white shadow-sm text-sm font-medium transition-all">新手适应</button>
+                <button onclick="switchTab('muscle', this)" class="tab-btn px-6 py-2 rounded-full text-gray-500 text-sm font-medium hover:text-black transition-all">进阶增肌</button>
+                <button onclick="switchTab('fatloss', this)" class="tab-btn px-6 py-2 rounded-full text-gray-500 text-sm font-medium hover:text-black transition-all">减脂塑形</button>
+            </div>
+        </div>
+
+        <div id="beginner" class="tab-content active">
+            <div class="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 mb-8">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-12 h-12 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center text-xl"><i class="fa-solid fa-seedling"></i></div>
+                    <div>
+                        <h2 class="text-2xl font-bold">第 1-4 周：动作学习期</h2>
+                        <p class="text-gray-500 text-sm">目标：激活神经肌肉连接，掌握正确发力模式。</p>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition cursor-pointer" onclick="openModal('徒手深蹲', '<strong>要点：</strong><br>双脚与肩同宽，核心收紧，膝盖对准脚尖。<br><strong>组数：</strong> 4组 x 12次')">
+                        <span class="font-medium">徒手深蹲 (Squat)</span>
+                        <i class="fa-solid fa-chevron-right text-gray-400 text-xs"></i>
+                    </div>
+                    <div class="flex justify-between items-center p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition cursor-pointer" onclick="openModal('跪姿俯卧撑', '<strong>要点：</strong><br>膝盖着地，大臂与躯干呈45度夹角。<br><strong>组数：</strong> 3组 x 8-10次')">
+                        <span class="font-medium">跪姿俯卧撑 (Push-up)</span>
+                        <i class="fa-solid fa-chevron-right text-gray-400 text-xs"></i>
+                    </div>
+                    <div class="flex justify-between items-center p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition cursor-pointer" onclick="openModal('平板支撑', '<strong>要点：</strong><br>头背臀一条直线，不要塌腰。<br><strong>组数：</strong> 3组 x 30秒')">
+                        <span class="font-medium">平板支撑 (Plank)</span>
+                        <i class="fa-solid fa-chevron-right text-gray-400 text-xs"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="muscle" class="tab-content">
+            <div class="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 mb-8">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-12 h-12 bg-blue-100 text-apple-blue rounded-full flex items-center justify-center text-xl"><i class="fa-solid fa-dumbbell"></i></div>
+                    <div>
+                        <h2 class="text-2xl font-bold">推拉腿分化训练</h2>
+                        <p class="text-gray-500 text-sm">目标：通过渐进超负荷原则，最大限度刺激肌肥大。</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-4">此阶段建议去健身房使用器械。</p>
+                <ul class="list-disc pl-5 space-y-2 text-gray-600">
+                    <li><strong>周一（推）：</strong> 杠铃卧推 + 哑铃推举 + 三头下压</li>
+                    <li><strong>周三（拉）：</strong> 高位下拉 + 坐姿划船 + 二头弯举</li>
+                    <li><strong>周五（腿）：</strong> 深蹲 + 腿举 + 提踵</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="fatloss" class="tab-content">
+            <div class="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 mb-8">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-12 h-12 bg-red-100 text-red-500 rounded-full flex items-center justify-center text-xl"><i class="fa-solid fa-fire"></i></div>
+                    <div>
+                        <h2 class="text-2xl font-bold">HIIT 间歇燃脂</h2>
+                        <p class="text-gray-500 text-sm">目标：制造热量缺口，提高运动后代谢。</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-gray-50 p-4 rounded-xl text-center">
+                        <div class="text-2xl font-bold text-[#1d1d1f]">20s</div>
+                        <div class="text-xs text-gray-500">全力运动</div>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-xl text-center">
+                        <div class="text-2xl font-bold text-gray-400">10s</div>
+                        <div class="text-xs text-gray-500">休息</div>
+                    </div>
+                </div>
+                <p class="mt-4 text-sm text-gray-500 text-center">循环 8 个动作，共 4 分钟 x 4 组</p>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="universal-modal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div id="modal-content" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-[500px] bg-white rounded-2xl p-8 transition-all scale-95 opacity-0">
+            <h3 id="m-title" class="text-xl font-bold mb-4"></h3>
+            <div id="m-body" class="text-gray-600 leading-relaxed"></div>
+        </div>
+    </div>
+    <script src="../js/main.js"></script>
+
+    <script>
+        function switchTab(tabId, btn) {
+            // 1. 隐藏所有 Tab 内容
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            // 2. 显示选中的 Tab
+            document.getElementById(tabId).classList.add('active');
+            
+            // 3. 更新按钮样式 (重置所有按钮 -> 激活当前按钮)
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('bg-white', 'shadow-sm', 'text-black');
+                b.classList.add('text-gray-500');
+            });
+            btn.classList.remove('text-gray-500');
+            btn.classList.add('bg-white', 'shadow-sm', 'text-black');
+        }
+    </script>
+</body>
+</html>

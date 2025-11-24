@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iFitness Pro - 你的专属健身饮食计划 | 智能体驱动</title>
+    <meta name="description" content="基于Coze智能体的个性化健身与饮食计划生成器。科学规划，高效塑形，为您提供量身定制的增肌、减脂方案。">
+    <meta name="keywords" content="健身计划, 饮食计划, 增肌食谱, 减脂运动, AI健身教练, Coze智能体">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "iFitness Pro",
+      "url": "https://你的域名.com",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://你的域名.com/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['SF Pro Display', 'Inter', 'sans-serif'] },
+                    colors: {
+                        apple: { blue: '#0071e3', dark: '#1d1d1f', gray: '#86868b', bg: '#f5f5f7' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-nav { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        .hero-anim { animation: fadeUp 0.8s ease-out forwards; opacity: 0; transform: translateY(20px); }
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-[#fbfbfd] text-[#1d1d1f] antialiased">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 border-b border-transparent py-4">
+        <div class="max-w-[1200px] mx-auto px-6 flex justify-between items-center">
+            
+            <a href="index.html" class="text-xl font-semibold tracking-tight flex items-center gap-2">
+                <i class="fa-solid fa-dumbbell text-2xl"></i> 
+                iFitness
+            </a>
+
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-[#1d1d1f]/80">
+                <a href="index.html" class="text-apple-blue">首页</a>
+                <a href="./pages/workout-plans.html" class="hover:text-apple-blue transition-colors">锻炼计划</a>
+                <a href="./pages/diet-plans.html" class="hover:text-apple-blue transition-colors">饮食计划</a>
+                <a href="./pages/ai-consult.html" class="hover:text-apple-blue transition-colors">智能咨询</a>
+                <a href="./pages/about.html" class="hover:text-apple-blue transition-colors">关于</a>
+            </div>
+
+            <button class="md:hidden text-[#1d1d1f]"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <section class="relative h-screen flex items-center justify-center overflow-hidden bg-black">
+        <div class="absolute inset-0 opacity-60">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2940&auto=format&fit=crop" class="w-full h-full object-cover">
+        </div>
+        <div class="relative z-10 text-center px-6 max-w-4xl">
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight hero-anim" style="animation-delay: 0.1s">
+                你的专属<br>健身饮食计划。
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-200 mb-10 font-light hero-anim" style="animation-delay: 0.3s">
+                科学规划，高效塑形。由 Coze 智能体驱动。
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-4 hero-anim" style="animation-delay: 0.5s">
+                <a href="./pages/ai-consult.html" class="bg-apple-blue text-white px-8 py-3 rounded-full font-medium text-lg hover:bg-[#0077ed] transition-transform hover:scale-[1.02]">
+                    智能定制
+                </a>
+                <button onclick="openModal('精选计划示例', '<h3>示例内容</h3><p>这里展示快速预览内容...</p>')" class="bg-white/10 backdrop-blur-md border border-white text-white px-8 py-3 rounded-full font-medium text-lg hover:bg-white/20 transition-all">
+                    查看示例
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white">
+        <div class="max-w-[1200px] mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">锻炼计划</h2>
+                <p class="text-apple-gray text-xl">分级训练，循序渐进。</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="group bg-apple-bg rounded-[20px] p-8 hover:shadow-xl hover:scale-[1.01] transition-all duration-300">
+                    <div class="flex justify-between mb-6"><i class="fa-solid fa-person-running text-3xl text-[#FF9F0A]"></i></div>
+                    <h3 class="text-2xl font-bold mb-2">新手入门</h3>
+                    <p class="text-sm text-gray-500 mb-6">包含全身激活与体能恢复。</p>
+                    <div class="flex gap-4 text-sm">
+                        <button onclick="openModal('新手入门详情', '具体动作：<br>1. 开合跳 30秒<br>2. 深蹲 15次')" class="text-apple-blue font-medium hover:underline">快速查看</button>
+                        <a href="./pages/workout-plans.html" class="text-apple-gray hover:text-apple-dark">完整计划 &rarr;</a>
+                    </div>
+                </div>
+                <div class="group bg-apple-bg rounded-[20px] p-8 hover:shadow-xl hover:scale-[1.01] transition-all duration-300">
+                    <div class="flex justify-between mb-6"><i class="fa-solid fa-dumbbell text-3xl text-apple-blue"></i></div>
+                    <h3 class="text-2xl font-bold mb-2">进阶增肌</h3>
+                    <p class="text-sm text-gray-500 mb-6">针对大肌群的抗阻力训练。</p>
+                    <div class="flex gap-4 text-sm">
+                        <button onclick="openModal('进阶增肌详情', '具体动作：<br>1. 卧推 4组x8次<br>2. 硬拉 4组x6次')" class="text-apple-blue font-medium hover:underline">快速查看</button>
+                        <a href="./pages/workout-plans.html" class="text-apple-gray hover:text-apple-dark">完整计划 &rarr;</a>
+                    </div>
+                </div>
+                <div class="group bg-apple-bg rounded-[20px] p-8 hover:shadow-xl hover:scale-[1.01] transition-all duration-300">
+                    <div class="flex justify-between mb-6"><i class="fa-solid fa-fire text-3xl text-[#FF3B30]"></i></div>
+                    <h3 class="text-2xl font-bold mb-2">减脂塑形</h3>
+                    <p class="text-sm text-gray-500 mb-6">HIIT 与有氧结合的高效燃脂。</p>
+                    <div class="flex gap-4 text-sm">
+                        <button onclick="openModal('减脂详情', '具体动作：<br>1. 波比跳 20次<br>2. 登山跑 40次')" class="text-apple-blue font-medium hover:underline">快速查看</button>
+                        <a href="./pages/workout-plans.html" class="text-apple-gray hover:text-apple-dark">完整计划 &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-[#f5f5f7]">
+        <div class="max-w-[1000px] mx-auto px-6">
+            <div class="text-center mb-10">
+                <h2 class="text-4xl font-bold">有问题？问 AI。</h2>
+            </div>
+            <div class="bg-white rounded-[24px] shadow-lg overflow-hidden border border-gray-200 h-[500px] flex flex-col relative">
+                <div id="chat-container" class="flex-1 p-6 overflow-y-auto space-y-4 bg-white">
+                    <div class="flex gap-3">
+                        <div class="w-8 h-8 rounded-full bg-black flex items-center justify-center text-white text-xs"><i class="fa-solid fa-robot"></i></div>
+                        <div class="bg-[#f5f5f7] p-3 rounded-2xl rounded-tl-none text-sm max-w-[80%]">
+                            你好！我是你的健身助手。你可以问我：“如何瘦肚子？”或“推荐一份增肌早餐”。
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 border-t border-gray-100 bg-white">
+                    <div class="relative">
+                        <input type="text" id="user-input" placeholder="输入你的问题..." class="w-full bg-[#f5f5f7] rounded-full py-3 pl-5 pr-12 outline-none focus:ring-2 focus:ring-apple-blue/50 transition-all">
+                        <button onclick="handleSend()" id="send-btn" class="absolute right-2 top-2 w-8 h-8 bg-apple-blue text-white rounded-full flex items-center justify-center hover:opacity-90">
+                            <i class="fa-solid fa-arrow-up"></i>
+                        </button>
+                    </div>
+                    <div class="text-center mt-2">
+                         <a href="./pages/ai-consult.html" class="text-xs text-apple-blue hover:underline">需要更详细的定制方案？点击进入高级咨询 &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white py-12 border-t border-gray-200 text-xs text-apple-gray">
+        <div class="max-w-[1200px] mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div>
+                <h4 class="text-[#1d1d1f] font-semibold mb-3">浏览</h4>
+                <ul class="space-y-2">
+                    <li><a href="index.html" class="hover:underline">首页</a></li>
+                    <li><a href="./pages/workout-plans.html" class="hover:underline">锻炼计划</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-[#1d1d1f] font-semibold mb-3">支持</h4>
+                <ul class="space-y-2">
+                    <li><a href="./pages/ai-consult.html" class="hover:underline">智能咨询</a></li>
+                    <li><button onclick="openModal('免责声明', '本网站提供的计划仅供参考，请在专业人士指导下进行。')" class="hover:underline">免责声明</button></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-[1200px] mx-auto px-6 mt-8 pt-8 border-t border-gray-100 flex justify-between">
+            <p>© 2025 iFitness Pro. All rights reserved.</p>
+            <a href="./pages/privacy.html" class="hover:underline">隐私政策</a>
+        </div>
+    </footer>
+
+    <div id="universal-modal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity duration-300" onclick="closeModal()"></div>
+        <div id="modal-content" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-[600px] bg-white rounded-2xl shadow-2xl transform transition-all duration-300 scale-95 opacity-0 p-8">
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200 transition-colors">
+                <i class="fa-solid fa-times text-gray-500"></i>
+            </button>
+            <h3 id="m-title" class="text-2xl font-bold mb-4 text-[#1d1d1f]">标题</h3>
+            <div id="m-body" class="prose prose-sm max-h-[60vh] overflow-y-auto text-[#86868b]">
+                内容区域...
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

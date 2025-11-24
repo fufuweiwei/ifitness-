@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于 - iFitness Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>tailwind.config = { theme: { extend: { colors: { apple: { blue: '#0071e3' } } } } }</script>
+</head>
+<body class="bg-[#fbfbfd] text-[#1d1d1f]">
+
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-200 py-4">
+        <div class="max-w-[1200px] mx-auto px-6 flex justify-between items-center">
+            <a href="../index.html" class="text-xl font-semibold flex items-center gap-2"><i class="fa-solid fa-dumbbell text-2xl"></i> iFitness</a>
+            <a href="../index.html" class="text-sm hover:text-apple-blue">返回首页</a>
+        </div>
+    </nav>
+
+    <main class="pt-40 pb-24 px-6 max-w-[800px] mx-auto text-center">
+        <i class="fa-solid fa-dumbbell text-6xl mb-8 block"></i>
+        <h1 class="text-5xl font-bold mb-8 tracking-tight">让科技服务于健康。</h1>
+        <p class="text-xl text-gray-500 leading-relaxed mb-16">
+            iFitness Pro 是一个探索性的研究生项目，旨在将大型语言模型 (LLM) 的推理能力应用于个性化健康管理领域。
+            通过集成Coze智能体，我们试图解决传统健身计划千篇一律的痛点。
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+            <div class="bg-white p-6 rounded-2xl border border-gray-100">
+                <h3 class="font-bold mb-2">Privacy First</h3>
+                <p class="text-sm text-gray-500">我们不通过服务器存储您的个人身体数据。所有计算均在会话级完成。</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-gray-100">
+                <h3 class="font-bold mb-2">Powered by Coze</h3>
+                <p class="text-sm text-gray-500">利用 Coze 平台强大的工作流编排能力，实现专业级的营养学推理。</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-gray-100">
+                <h3 class="font-bold mb-2">Open Source</h3>
+                <p class="text-sm text-gray-500">前端采用原生技术栈构建，轻量、高效、易于扩展。</p>
+            </div>
+        </div>
+        
+        <div class="mt-16 pt-16 border-t border-gray-200">
+            <p class="text-xs text-gray-400">Created by Graduate Student @ 2025. All rights reserved.</p>
+        </div>
+    </main>
+
+</body>
+</html>

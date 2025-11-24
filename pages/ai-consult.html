@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能咨询 - iFitness Pro</title>
+    <meta name="description" content="AI智能健身教练，根据您的身体数据生成定制化方案。">
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { apple: { blue: '#0071e3', dark: '#1d1d1f', bg: '#f5f5f7' } } } }
+        }
+    </script>
+    <style>.glass-nav { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px); }</style>
+</head>
+<body class="bg-[#fbfbfd] text-[#1d1d1f]">
+
+    <nav class="fixed w-full z-50 glass-nav border-b border-gray-200 py-4">
+        <div class="max-w-[1200px] mx-auto px-6 flex justify-between items-center">
+            <a href="../index.html" class="text-xl font-semibold flex items-center gap-2"><i class="fa-solid fa-dumbbell text-2xl"></i> iFitness</a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="../index.html" class="hover:text-apple-blue">首页</a>
+                <a href="workout-plans.html" class="hover:text-apple-blue">锻炼计划</a>
+                <a href="diet-plans.html" class="hover:text-apple-blue">饮食计划</a>
+                <a href="ai-consult.html" class="text-apple-blue">智能咨询</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-32 pb-24 px-6">
+        <div class="max-w-[800px] mx-auto">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold mb-4">高级定制咨询</h1>
+                <p class="text-gray-500">填写您的详细数据，小Coze 将为您生成医疗级的运动建议。</p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-xl border border-gray-200 overflow-hidden flex flex-col h-[700px]">
+                <div class="bg-gray-50 p-4 border-b border-gray-100 flex justify-between items-center">
+                    <span class="font-semibold text-sm"><i class="fa-solid fa-robot text-apple-blue mr-2"></i>AI Consultant Online</span>
+                    <button onclick="clearHistory()" class="text-xs text-apple-blue hover:underline cursor-pointer">
+    <i class="fa-solid fa-trash-can mr-1"></i>清空记录
+</button>
+                </div>
+
+                <div id="chat-container" class="flex-1 p-6 overflow-y-auto space-y-6 bg-white">
+                    <div class="bg-[#f5f5f7] p-5 rounded-2xl rounded-tl-none text-sm max-w-[90%]">
+                        <p class="mb-3 font-bold">为了更精准，请按以下格式输入您的信息（可以直接复制修改）：</p>
+                        <div class="bg-white p-3 rounded-lg border border-gray-200 font-mono text-xs text-gray-600">
+                            性别：男<br>
+                            年龄：25<br>
+                            身高/体重：180cm / 85kg<br>
+                            目标：减脂，主要想减肚子<br>
+                            伤病史：左膝盖轻微疼痛<br>
+                            每周锻炼时间：3天
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-5 border-t border-gray-100 bg-white">
+                    <div class="relative">
+                        <input type="text" id="user-input" placeholder="输入信息或问题..." class="w-full bg-[#f5f5f7] rounded-full py-4 pl-6 pr-14 outline-none focus:ring-2 focus:ring-apple-blue/50">
+                        <button onclick="handleSend()" id="send-btn" class="absolute right-2 top-2 w-10 h-10 bg-apple-blue text-white rounded-full flex items-center justify-center hover:bg-[#0077ed]">
+                            <i class="fa-solid fa-arrow-up"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="universal-modal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div id="modal-content" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] bg-white rounded-2xl p-8 transition-all duration-300 scale-95 opacity-0">
+            <h3 id="m-title" class="text-xl font-bold mb-2"></h3>
+            <div id="m-body"></div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

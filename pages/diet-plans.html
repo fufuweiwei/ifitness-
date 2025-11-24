@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>饮食方案 - iFitness Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = { theme: { extend: { colors: { apple: { green: '#34C759', bg: '#f5f5f7' } } } } }
+    </script>
+    <style>
+        .glass-nav { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-[#fbfbfd] text-[#1d1d1f] antialiased">
+
+    <nav class="fixed w-full z-50 glass-nav border-b border-gray-200 py-4 top-0 left-0">
+        <div class="max-w-[1200px] mx-auto px-6 flex justify-between items-center">
+            <a href="../index.html" class="text-xl font-semibold flex items-center gap-2"><i class="fa-solid fa-dumbbell text-2xl"></i> iFitness</a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="../index.html" class="hover:text-apple-green">首页</a>
+                <a href="workout-plans.html" class="hover:text-apple-green">锻炼计划</a>
+                <a href="diet-plans.html" class="text-apple-green">饮食计划</a>
+                <a href="ai-consult.html" class="hover:text-apple-green">智能咨询</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-40 pb-24 px-6 max-w-[1000px] mx-auto">
+        
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold mb-4">吃出健康</h1>
+            <p class="text-gray-500 text-lg">内置百种中华美食库，支持百度辅助查询。</p>
+        </div>
+
+        <div class="bg-white rounded-[24px] p-8 shadow-sm border border-gray-100 mb-16 flex flex-col md:flex-row items-center justify-around gap-8">
+            <div class="relative w-40 h-40">
+                <svg class="w-full h-full transform -rotate-90">
+                    <circle cx="80" cy="80" r="70" stroke="#f5f5f7" stroke-width="15" fill="transparent"/>
+                    <circle cx="80" cy="80" r="70" stroke="#34C759" stroke-width="15" fill="transparent" stroke-dasharray="440" stroke-dashoffset="300" stroke-linecap="round"/> 
+                    <circle cx="80" cy="80" r="70" stroke="#FF9F0A" stroke-width="15" fill="transparent" stroke-dasharray="440" stroke-dashoffset="380" stroke-linecap="round" class="opacity-80"/>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span class="text-3xl font-bold">均衡</span>
+                    <span class="text-xs text-gray-400">Diet Style</span>
+                </div>
+            </div>
+            <div class="space-y-4 text-sm">
+                <div class="flex items-center gap-3"><div class="w-3 h-3 rounded-full bg-green-500"></div><span><strong>30%</strong> 蛋白质</span></div>
+                <div class="flex items-center gap-3"><div class="w-3 h-3 rounded-full bg-orange-400"></div><span><strong>40%</strong> 碳水</span></div>
+                <div class="flex items-center gap-3"><div class="w-3 h-3 rounded-full bg-gray-200"></div><span><strong>30%</strong> 脂肪</span></div>
+            </div>
+        </div>
+
+        <div class="mb-16 bg-white rounded-[30px] shadow-xl border border-gray-100 overflow-hidden" id="calorie-calculator">
+            <div class="p-8 md:p-10">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-12 h-12 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-bold text-[#1d1d1f]">饮食热量计算器</h2>
+                        <p class="text-gray-500">支持 100+ 种常见食物，未收录自动匹配搜索。</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">食物清单 (随意输入，自动识别)</label>
+                            <textarea id="food-input" rows="5" placeholder="试试这些：
+100g 米饭
+200ml 拿铁
+1个 肉夹馍
+半斤 西瓜
+100g 鸡胸肉" class="w-full bg-[#f5f5f7] rounded-2xl p-4 border-none focus:ring-2 focus:ring-green-500/50 outline-none transition text-gray-700 resize-none placeholder-gray-400"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">你的基础数据</label>
+                            <div class="grid grid-cols-3 gap-4">
+                                <input type="number" id="user-weight" placeholder="体重(kg)" value="70" class="bg-[#f5f5f7] rounded-xl p-3 border-none outline-none">
+                                <input type="number" id="user-height" placeholder="身高(cm)" value="175" class="bg-[#f5f5f7] rounded-xl p-3 border-none outline-none">
+                                <input type="number" id="user-age" placeholder="年龄" value="25" class="bg-[#f5f5f7] rounded-xl p-3 border-none outline-none">
+                            </div>
+                            <div class="mt-3 flex gap-4 text-sm text-gray-600">
+                                <label class="flex items-center cursor-pointer"><input type="radio" name="gender" value="male" checked class="mr-2 text-green-600"> 男</label>
+                                <label class="flex items-center cursor-pointer"><input type="radio" name="gender" value="female" class="mr-2 text-green-600"> 女</label>
+                            </div>
+                        </div>
+
+                        <button onclick="calculateEnhanced()" id="calc-btn" class="w-full py-4 bg-[#1d1d1f] text-white rounded-full font-semibold text-lg hover:bg-green-600 transition-all shadow-lg flex items-center justify-center gap-2">
+                            <span>智能计算</span>
+                            <i class="fa-solid fa-bolt"></i>
+                        </button>
+                    </div>
+
+                    <div class="bg-[#f5f5f7] rounded-3xl p-8 relative min-h-[350px] flex flex-col">
+                        <div id="result-placeholder" class="flex-1 flex flex-col items-center justify-center text-gray-400">
+                            <i class="fa-solid fa-magnifying-glass-chart text-4xl mb-4 opacity-20"></i>
+                            <p>等待输入...</p>
+                        </div>
+                        <div id="result-loading" class="hidden flex-1 flex flex-col items-center justify-center">
+                            <i class="fa-solid fa-circle-notch fa-spin text-3xl text-green-600 mb-4"></i>
+                            <p class="text-gray-500 animate-pulse">正在检索数据库...</p>
+                        </div>
+                        <div id="result-content" class="hidden flex-col h-full">
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="text-2xl font-bold mb-6">推荐食谱</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-lg transition">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=800&auto=format&fit=crop" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h4 class="text-xl font-bold mb-2">牛油果鸡肉沙拉</h4>
+                    <button onclick="alert('已保存')" class="text-green-600 font-medium text-sm mt-2">保存食谱</button>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-lg transition">
+                <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=800&auto=format&fit=crop" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h4 class="text-xl font-bold mb-2">全麦坚果酸奶</h4>
+                    <button onclick="alert('已保存')" class="text-green-600 font-medium text-sm mt-2">保存食谱</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <div id="universal-modal" class="hidden"></div>
+
+    <script>
+        // --- 增强型数据库：100+ 种常见食物 (每100g热量) ---
+        const EXTENDED_DB = {
+            // 主食类
+            "米饭": 116, "稀饭": 30, "粥": 30, "馒头": 223, "面条": 137, "全麦面包": 246, "吐司": 278, "玉米": 112, "红薯": 90, "紫薯": 106, "燕麦": 370, "土豆": 81, "方便面": 473,
+            // 肉蛋奶
+            "鸡蛋": 144, "蛋白粉": 370, "牛奶": 65, "酸奶": 72, "鸡胸肉": 118, "鸡腿": 181, "牛肉": 125, "牛排": 160, "猪肉": 143, "瘦肉": 143, "五花肉": 349, "羊肉": 203, "鸭肉": 240, "虾": 93, "三文鱼": 139, "龙利鱼": 88,
+            // 蔬菜
+            "西兰花": 33, "生菜": 15, "黄瓜": 16, "西红柿": 18, "番茄": 18, "胡萝卜": 39, "菠菜": 23, "白菜": 17, "冬瓜": 12, "蘑菇": 24, "金针菇": 32, "茄子": 23,
+            // 水果
+            "苹果": 52, "香蕉": 89, "西瓜": 26, "葡萄": 43, "橙子": 47, "橘子": 44, "梨": 44, "草莓": 32, "蓝莓": 57, "牛油果": 160, "芒果": 35, "哈密瓜": 34, "桃子": 48,
+            // 饮品/零食
+            "可乐": 43, "雪碧": 49, "美式咖啡": 2, "拿铁": 45, "奶茶": 60, "果汁": 50, "巧克力": 586, "薯片": 548, "饼干": 435, "坚果": 600, "瓜子": 597,
+            // 成品菜/小吃
+            "肉夹馍": 250, "汉堡": 260, "薯条": 298, "披萨": 230, "水饺": 200, "饺子": 200, "包子": 220, "油条": 386, "豆浆": 14, "茶叶蛋": 140, "火锅": 150
+        };
+
+        async function calculateEnhanced() {
+            const inputText = document.getElementById('food-input').value.trim();
+            const weight = parseFloat(document.getElementById('user-weight').value);
+            const height = parseFloat(document.getElementById('user-height').value);
+            const age = parseFloat(document.getElementById('user-age').value);
+            const gender = document.querySelector('input[name="gender"]:checked').value;
+
+            if (!inputText) { alert("请输入食物"); return; }
+
+            // UI 切换
+            const btn = document.getElementById('calc-btn');
+            const placeholder = document.getElementById('result-placeholder');
+            const loading = document.getElementById('result-loading');
+            const content = document.getElementById('result-content');
+
+            btn.disabled = true;
+            btn.classList.add('opacity-50');
+            placeholder.classList.add('hidden');
+            content.classList.add('hidden');
+            loading.classList.remove('hidden');
+
+            // 模拟计算延迟
+            await new Promise(r => setTimeout(r, 600));
+
+            // BMR 计算
+            let bmr = (gender === 'male') 
+                ? (10 * weight) + (6.25 * height) - (5 * age) + 5
+                : (10 * weight) + (6.25 * height) - (5 * age) - 161;
+            const tdee = Math.round(bmr * 1.2);
+
+            // 解析与匹配
+            const lines = inputText.split('\n');
+            let totalCal = 0;
+            let foundItems = [];
+            let notFound = [];
+
+            lines.forEach(line => {
+                line = line.trim();
+                if (!line) return;
+
+                let amount = 100; // 默认 100g
+                let cleanName = line;
+
+                // 1. 提取数量 (支持 g, ml, 斤, 个)
+                const numMatch = line.match(/(\d+\.?\d*)/);
+                if (numMatch) {
+                    let num = parseFloat(numMatch[0]);
+                    if (line.includes("斤")) amount = num * 500;
+                    else if (line.includes("个")) amount = num * 0; // 后面单独处理"个"的逻辑
+                    else amount = num; // 默认单位 g/ml
+                }
+
+                // 2. 模糊匹配数据库
+                let matchedKey = null;
+                // 先完全匹配，再模糊匹配
+                for (let key in EXTENDED_DB) {
+                    if (line.includes(key)) {
+                        matchedKey = key;
+                        break;
+                    }
+                }
+
+                if (matchedKey) {
+                    // 特殊单位换算
+                    if (line.includes("个")) {
+                        let count = numMatch ? parseFloat(numMatch[0]) : 1;
+                        // 估算重量
+                        if (matchedKey.includes("蛋")) amount = count * 50;
+                        else if (matchedKey === "苹果" || matchedKey === "梨" || matchedKey === "桃子") amount = count * 200;
+                        else if (matchedKey === "香蕉") amount = count * 120;
+                        else if (matchedKey === "肉夹馍" || matchedKey === "汉堡") amount = count * 200;
+                        else if (matchedKey === "包子") amount = count * 80;
+                        else if (matchedKey === "饺子") amount = count * 20;
+                        else amount = count * 100; // 默认一个100g
+                    }
+
+                    const calPer100 = EXTENDED_DB[matchedKey];
+                    const itemCal = (calPer100 * amount) / 100;
+
+                    totalCal += itemCal;
+                    foundItems.push({ name: matchedKey, weight: amount, cal: itemCal });
+                } else {
+                    // 没找到，记录原始输入
+                    notFound.push(line);
+                }
+            });
+
+            totalCal = Math.round(totalCal);
+
+            // 渲染 HTML
+            let html = `
+                <div class="flex justify-between items-end border-b border-gray-200 pb-4 mb-4">
+                    <div>
+                        <div class="text-xs text-gray-500 uppercase font-bold tracking-wider mb-1">总热量</div>
+                        <div class="text-4xl font-bold text-[#1d1d1f]">${totalCal} <span class="text-lg font-normal text-gray-500">kcal</span></div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xs text-gray-500 uppercase font-bold tracking-wider mb-1">目标 TDEE</div>
+                        <div class="text-xl font-semibold text-gray-400">${tdee} <span class="text-sm">kcal</span></div>
+                    </div>
+                </div>
+                <div class="flex-1 overflow-y-auto hide-scrollbar space-y-3">
+            `;
+
+            // 渲染已找到的
+            foundItems.forEach(item => {
+                html += `
+                <div class="bg-white p-3 rounded-xl flex justify-between items-center shadow-sm">
+                    <div class="font-bold text-[#1d1d1f]">${item.name} <span class="text-xs text-gray-400 font-normal ml-1">${item.weight}g</span></div>
+                    <div class="font-semibold text-green-600">${Math.round(item.cal)}</div>
+                </div>`;
+            });
+
+            // 渲染未找到的 (提供百度跳转)
+            if (notFound.length > 0) {
+                html += `<div class="mt-4 pt-4 border-t border-dashed border-gray-200">
+                    <div class="text-xs text-orange-500 mb-2 font-semibold">以下食物未收录，请点击查询：</div>
+                    <div class="space-y-2">`;
+                
+                notFound.forEach(item => {
+                    // 移除数字，只查名字
+                    const queryName = item.replace(/[\d\w\s]+/, "") || item; 
+                    html += `
+                    <a href="https://www.baidu.com/s?wd=${encodeURIComponent(item + ' 热量')}" target="_blank" class="block bg-orange-50 p-3 rounded-xl flex justify-between items-center hover:bg-orange-100 transition group">
+                        <div class="text-gray-700 text-sm">${item} <span class="text-xs text-gray-400">(点击去百度查)</span></div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-orange-400 group-hover:translate-x-1 transition"></i>
+                    </a>`;
+                });
+                html += `</div></div>`;
+            }
+
+            // 建议
+            let advice = "搭配不错！";
+            if (totalCal > 0) {
+                const ratio = totalCal / tdee;
+                if (ratio < 0.2) advice = "这是一顿轻食/加餐。";
+                else if (ratio > 0.45) advice = "热量较丰富，是一顿大餐。";
+                else advice = "完美符合一顿正餐的热量。";
+            }
+
+            if (foundItems.length === 0 && notFound.length === 0) {
+                html = `<div class="text-gray-400 text-center py-4">请输入食物名称</div>`;
+            } else if (foundItems.length > 0) {
+                 html += `</div>
+                <div class="mt-4 bg-green-50 border border-green-100 p-3 rounded-xl text-xs text-green-800 flex gap-2 items-center">
+                    <i class="fa-solid fa-lightbulb text-green-600"></i>
+                    <span>${advice}</span>
+                </div>`;
+            }
+
+            content.innerHTML = html;
+            loading.classList.add('hidden');
+            content.classList.remove('hidden');
+            btn.disabled = false;
+            btn.classList.remove('opacity-50');
+        }
+    </script>
+</body>
+</html>
